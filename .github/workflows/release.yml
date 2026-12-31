@@ -86,9 +86,9 @@ jobs:
           run-install: false
       - run: vp install --frozen-lockfile
       # Builds the SDK, then lint, typecheck, unit tests, the package contract and the
-      # packed check. Every package comes from the lockfile: the packed check links
-      # the locked packages instead of installing, so nothing new from the registry
-      # runs before the pack step.
+      # packed check. Every project dependency comes from the lockfile: the packed check
+      # links the locked packages instead of installing. Outside the lockfile, setup-vp
+      # installs the Vite+ CLI with a script that it downloads when the job runs.
       - run: vp run check
       - id: pack
         uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
