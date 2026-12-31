@@ -9,8 +9,12 @@ export default defineConfig({
     jsPlugins: [...(cloudflare.jsPlugins ?? []), { name: 'artifacts', specifier: './scripts/oxlint-browser-tokens.mjs' }],
     ignorePatterns: [...(cloudflare.ignorePatterns ?? []), '**/dist/**', '**/.cloudflare/**', 'scenarios/**', '**/components/kumo/**'],
     rules: {
-      // The preset turns this off. Here a log line is a decision, so each one carries a reason.
+      // The preset turns these off.
+      // A log line is a decision here, so each one carries a reason.
       'no-console': 'error',
+      'quality/no-known-value-widening': 'error',
+      'quality/no-object-parameters': 'error',
+      'unicorn/prefer-top-level-await': 'error',
     },
     overrides: [
       {
