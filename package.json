@@ -7,8 +7,9 @@
   "scripts": {
     "build": "pnpm --filter @cloudflare/artifacts build && pnpm -r --filter './examples/*' --filter './templates/*' build",
     "build:sdk": "pnpm --filter @cloudflare/artifacts build",
-    "check": "pnpm check:name && pnpm build:sdk && pnpm lint && pnpm typecheck && pnpm test && pnpm --filter @cloudflare/artifacts check:pkg && pnpm --filter @cloudflare/artifacts check:packed",
-    "lint": "vp lint . && vp lint -c scripts/oxlint-scenario-browser.json scenarios/apps scenarios/shared",
+    "check": "pnpm check:name && pnpm build:sdk && pnpm lint && pnpm -r --filter './examples/*' --filter './templates/*' typecheck && pnpm test && pnpm --filter @cloudflare/artifacts check:pkg && pnpm --filter @cloudflare/artifacts check:packed",
+    "check:fix": "vp check --fix",
+    "lint": "vp check && vp lint -c scripts/oxlint-scenario-browser.json scenarios/apps scenarios/shared",
     "typecheck": "pnpm -r --filter './packages/*' --filter './examples/*' --filter './templates/*' typecheck",
     "test": "pnpm --filter @cloudflare/artifacts test && pnpm --filter @examples/artifacts-explorer test && pnpm --filter artifacts-starter test && pnpm --filter @scenarios/artifacts-sdk test:unit && node --test .github/scripts/release-label.test.mjs",
     "test:dev": "pnpm --filter @cloudflare/artifacts test:dev",

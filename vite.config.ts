@@ -2,13 +2,22 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  check: {
+    fmt: false, // The repo has no formatter.
+  },
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
     // scenarios/ is test code; `pnpm scenarios` type-checks it before Playwright runs.
-    jsPlugins: [...(cloudflare.jsPlugins ?? []), { name: 'artifacts', specifier: './scripts/oxlint-browser-tokens.mjs' }],
+    jsPlugins: [
+      ...(cloudflare.jsPlugins ?? []),
+      { name: 'artifacts', specifier: './scripts/oxlint-browser-tokens.mjs' },
+      { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
+    ],
     ignorePatterns: [...(cloudflare.ignorePatterns ?? []), '**/dist/**', '**/.cloudflare/**', 'scenarios/**', '**/components/kumo/**'],
     rules: {
+      'vite-plus/prefer-vite-plus-imports': 'error',
+
       // The preset turns these off.
       // A log line is a decision here, so each one carries a reason.
       'no-console': 'error',
@@ -17,6 +26,11 @@ export default defineConfig({
       'unicorn/prefer-top-level-await': 'error',
     },
     overrides: [
+      {
+        // People copy these, so they use the standard vite and vitest.
+        files: ['examples/**', 'templates/**'],
+        rules: { 'vite-plus/prefer-vite-plus-imports': 'off' },
+      },
       {
         // Browser code: an Authorization value written here ships to every visitor.
         // Server code (`worker/`, `scenarios/server`, tests) may send a real one.
