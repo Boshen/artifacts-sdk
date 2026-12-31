@@ -55,6 +55,8 @@ export default defineConfig({
       },
     },
   },
+  // `pnpm build` runs this. The output comes from the cache when no input changed.
+  run: { tasks: { pack: { command: 'vp pack' } } },
   // The default test run is only fast, do-or-die critical tests. On-demand
   // dev/perf/React validation lives in `*.dev.test.ts(x)` and runs via `pnpm test:dev`.
   test: {
